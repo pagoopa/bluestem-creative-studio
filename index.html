@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluestem Creative Studio — Where makers take root.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --prairie-dark: #1e1c19;
+  --soil: #2c2a25;
+  --root: #633806;
+  --stem: #854f0b;
+  --gold: #ba7517;
+  --sun: #ef9f27;
+  --dry-grass: #faeeda;
+  --cream: #f5efe3;
+  --deep-green: #3b6d11;
+  --dust: #888780;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--prairie-dark);
+  color: var(--dry-grass);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* Nav */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem var(--pad);
+  border-bottom: 0.5px solid rgba(186,117,23,0.15);
+  background: rgba(30,28,25,0.92);
+  backdrop-filter: blur(8px);
+}
+
+.nav-mark {
+  display: flex; align-items: center; gap: 12px;
+}
+
+.nav-stalks {
+  display: flex; align-items: flex-end; gap: 3px; height: 28px;
+}
+
+.stalk {
+  width: 2px; border-radius: 1px;
+  background: var(--gold);
+  transform-origin: bottom center;
+  animation: swayNav 4s ease-in-out infinite;
+}
+.stalk:nth-child(1) { height: 18px; background: var(--sun); animation-delay: 0s; }
+.stalk:nth-child(2) { height: 26px; background: var(--gold); animation-delay: .3s; }
+.stalk:nth-child(3) { height: 22px; background: var(--stem); animation-delay: .6s; }
+
+@keyframes swayNav {
+  0%,100% { transform: rotate(0deg); }
+  33% { transform: rotate(1.5deg); }
+  66% { transform: rotate(-1deg); }
+}
+
+.nav-wordmark {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--dry-grass);
+  letter-spacing: -0.2px;
+}
+
+.nav-wordmark span {
+  font-size: 9px;
+  font-family: var(--sans);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dust);
+  display: block;
+  margin-top: 1px;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dust);
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--prairie-dark);
+  background: var(--gold);
+  padding: .55rem 1.4rem;
+  border-radius: 2px;
+  font-weight: 500;
+  transition: background .2s;
+}
+.nav-cta:hover { background: var(--sun); }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 3rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background: var(--prairie-dark);
+}
+
+.prairie-scene {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 45%;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 820px;
+  animation: fadeUp .9s ease both;
+  animation-delay: .2s;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px; height: 1px;
+  background: var(--gold);
+}
+
+.hero-headline {
+  font-family: var(--serif);
+  font-size: clamp(42px, 7vw, 88px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--dry-grass);
+  letter-spacing: -2px;
+  margin-bottom: 2rem;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--dust);
+  max-width: 520px;
+  line-height: 1.75;
+  margin-bottom: 3rem;
+}
+
+.hero-actions {
+  display: flex; align-items: center; gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--prairie-dark);
+  background: var(--gold);
+  padding: .85rem 2.2rem;
+  border-radius: 2px;
+  font-weight: 500;
+  transition: background .2s, transform .15s;
+}
+.btn-primary:hover { background: var(--sun); transform: translateY(-1px); }
+
+.btn-ghost {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dry-grass);
+  border-bottom: 1px solid rgba(250,238,218,.3);
+  padding-bottom: 2px;
+  transition: border-color .2s, color .2s;
+}
+.btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+/* Grass animation */
+.grass-row {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  height: 260px;
+  overflow: hidden;
+}
+
+.blade {
+  flex-shrink: 0;
+  border-radius: 1px 1px 0 0;
+  transform-origin: bottom center;
+}
+
+@keyframes sway {
+  0%,100% { transform: rotate(0deg) skewX(0deg); }
+  25% { transform: rotate(2deg) skewX(.5deg); }
+  75% { transform: rotate(-1.5deg) skewX(-.3deg); }
+}
+
+/* Intro band */
+.intro-band {
+  background: var(--soil);
+  padding: 5rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  border-top: 1px solid rgba(186,117,23,0.2);
+}
+
+.intro-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.intro-body {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--dry-grass);
+  font-style: italic;
+}
+
+.intro-right {
+  font-size: 15px;
+  color: var(--dust);
+  line-height: 1.9;
+}
+
+.intro-right p + p { margin-top: 1rem; }
+
+.intro-right strong {
+  color: var(--dry-grass);
+  font-weight: 400;
+}
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 0.5px solid rgba(186,117,23,0.2);
+  margin-top: 3rem;
+}
+
+.stat {
+  padding: 2rem 0;
+  border-right: 0.5px solid rgba(186,117,23,0.15);
+}
+.stat:last-child { border-right: none; }
+
+.stat-num {
+  font-family: var(--serif);
+  font-size: 44px;
+  color: var(--gold);
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: .35rem;
+}
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dust);
+}
+
+/* Who we serve */
+.profiles {
+  padding: 6rem 3rem;
+  background: var(--prairie-dark);
+}
+
+.section-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 3.5rem;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--dry-grass);
+  letter-spacing: -1px;
+}
+
+.section-title em { font-style: italic; color: var(--gold); }
+
+.section-note {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dust);
+  text-align: right;
+  max-width: 160px;
+}
+
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1px;
+  background: rgba(186,117,23,0.15);
+  border: 0.5px solid rgba(186,117,23,0.15);
+}
+
+.profile-card {
+  background: var(--prairie-dark);
+  padding: 2.5rem;
+  transition: background .2s;
+  cursor: default;
+}
+.profile-card:hover { background: #242219; }
+
+.profile-icon {
+  width: 36px; height: 36px;
+  border: 1px solid var(--root);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.profile-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; }
+
+.profile-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--dry-grass);
+  margin-bottom: .5rem;
+}
+
+.profile-quote {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.profile-desc {
+  font-size: 14px;
+  color: var(--dust);
+  line-height: 1.75;
+}
+
+/* Services */
+.services {
+  background: var(--soil);
+  padding: 6rem 3rem;
+  border-top: 1px solid rgba(186,117,23,0.2);
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  background: rgba(186,117,23,0.15);
+  border: 0.5px solid rgba(186,117,23,0.15);
+  margin-top: 3.5rem;
+}
+
+.tier {
+  background: var(--soil);
+  padding: 2.5rem;
+  position: relative;
+  transition: background .2s;
+}
+.tier:hover { background: #2a2720; }
+
+.tier.featured {
+  background: #241f17;
+  border-top: 2px solid var(--gold);
+}
+
+.featured-badge {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--prairie-dark);
+  background: var(--gold);
+  padding: .25rem .75rem;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  border-radius: 1px;
+}
+
+.tier-name {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--dry-grass);
+  margin-bottom: .25rem;
+}
+
+.tier-price {
+  font-size: 32px;
+  font-family: var(--serif);
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: .25rem;
+}
+
+.tier-price span {
+  font-size: 13px;
+  font-family: var(--sans);
+  color: var(--dust);
+  font-weight: 300;
+}
+
+.tier-setup {
+  font-size: 12px;
+  color: var(--dust);
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 0.5px solid rgba(186,117,23,0.15);
+}
+
+.tier-features {
+  list-style: none;
+  display: flex; flex-direction: column; gap: .7rem;
+}
+
+.tier-features li {
+  font-size: 13px;
+  color: var(--dust);
+  display: flex; gap: 10px; align-items: flex-start;
+  line-height: 1.5;
+}
+
+.tier-features li::before {
+  content: '—';
+  color: var(--root);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.tier-features li.highlight {
+  color: var(--dry-grass);
+}
+.tier-features li.highlight::before { color: var(--gold); }
+
+/* The platform */
+.platform {
+  padding: 6rem 3rem;
+  background: var(--prairie-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-top: 3.5rem;
+}
+
+.platform-layer {
+  border-top: 1px solid rgba(186,117,23,0.3);
+  padding-top: 2rem;
+}
+
+.layer-num {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--root);
+  margin-bottom: 1rem;
+}
+
+.layer-name {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--dry-grass);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.layer-desc {
+  font-size: 14px;
+  color: var(--dust);
+  line-height: 1.8;
+}
+
+.layer-items {
+  margin-top: 1.5rem;
+  display: flex; flex-direction: column; gap: .5rem;
+}
+
+.layer-item {
+  font-size: 12px;
+  color: var(--stem);
+  display: flex; gap: 8px;
+  align-items: center;
+}
+.layer-item::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--root);
+  flex-shrink: 0;
+}
+
+/* Story / Tumbleweed lesson */
+.story-section {
+  background: var(--soil);
+  padding: 6rem 3rem;
+  border-top: 1px solid rgba(186,117,23,0.2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.story-pull {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1.25;
+  color: var(--dry-grass);
+  font-weight: 400;
+  letter-spacing: -.5px;
+}
+
+.story-pull em { color: var(--gold); font-style: italic; }
+
+.story-body {
+  font-size: 15px;
+  color: var(--dust);
+  line-height: 1.9;
+}
+
+.story-body p + p { margin-top: 1.25rem; }
+
+.story-body strong {
+  color: var(--dry-grass);
+  font-weight: 400;
+}
+
+/* CTA */
+.cta-section {
+  background: var(--root);
+  padding: 6rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-headline {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  color: var(--dry-grass);
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.cta-headline em { font-style: italic; color: var(--sun); }
+
+.cta-sub {
+  font-size: 16px;
+  color: rgba(250,238,218,.65);
+  margin-bottom: 3rem;
+  max-width: 480px;
+  margin-left: auto; margin-right: auto;
+  line-height: 1.7;
+}
+
+.cta-actions {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem; flex-wrap: wrap;
+}
+
+.btn-cta-primary {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--root);
+  background: var(--dry-grass);
+  padding: 1rem 2.5rem;
+  border-radius: 2px;
+  font-weight: 500;
+  transition: background .2s, transform .15s;
+}
+.btn-cta-primary:hover { background: var(--cream); transform: translateY(-1px); }
+
+.btn-cta-ghost {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dry-grass);
+  border-bottom: 1px solid rgba(250,238,218,.4);
+  padding-bottom: 2px;
+  transition: border-color .2s;
+}
+.btn-cta-ghost:hover { border-color: var(--dry-grass); }
+
+/* Footer */
+footer {
+  background: var(--prairie-dark);
+  padding: 3rem;
+  border-top: 0.5px solid rgba(186,117,23,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-mark {
+  display: flex; align-items: center; gap: 10px;
+}
+
+.footer-stalks {
+  display: flex; align-items: flex-end; gap: 2px; height: 20px;
+}
+
+.footer-stalk {
+  width: 1.5px; border-radius: 1px;
+  background: var(--root);
+}
+.footer-stalk:nth-child(1) { height: 13px; }
+.footer-stalk:nth-child(2) { height: 19px; }
+.footer-stalk:nth-child(3) { height: 16px; }
+
+.footer-name {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--dust);
+}
+
+.footer-tagline {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--root);
+  font-family: var(--serif);
+}
+
+.footer-right {
+  font-size: 11px;
+  color: var(--root);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+
+/* ══ RESPONSIVE ══ */
+:root { --pad: clamp(1.25rem, 5vw, 3rem); }
+
+nav { padding: 1rem var(--pad); }
+
+.hero { padding: 7rem var(--pad) clamp(3rem, 8vw, 5rem); }
+
+/* mobile nav toggle */
+.nav-toggle {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 4px;
+}
+.nav-toggle span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--gold); border-radius: 1px;
+  transition: transform .25s, opacity .25s;
+}
+.nav-open .nav-toggle span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none; position: fixed;
+  top: 61px; left: 0; right: 0; z-index: 99;
+  background: rgba(30,28,25,0.97);
+  border-bottom: 0.5px solid rgba(186,117,23,0.2);
+  padding: 1.5rem var(--pad) 2rem;
+  flex-direction: column; gap: 0;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--dust); padding: .9rem 0;
+  border-bottom: 0.5px solid rgba(186,117,23,0.1);
+  transition: color .2s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-menu a.m-cta {
+  margin-top: 1rem; border-bottom: none; border-radius: 2px;
+  color: var(--prairie-dark); background: var(--gold);
+  text-align: center; font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .intro-band { grid-template-columns: 1fr; gap: 2.5rem; }
+  .story-section { grid-template-columns: 1fr; gap: 2.5rem; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: .75rem; }
+  .section-note { text-align: left; max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .hero-headline { letter-spacing: -1px; }
+  .stats-row { grid-template-columns: 1fr; }
+  .stat { border-right: none; border-bottom: 0.5px solid rgba(186,117,23,0.15); padding: 1.25rem 0; }
+  .stat:last-child { border-bottom: none; }
+  footer { flex-direction: column; align-items: flex-start; gap: .75rem; }
+  .footer-tagline { display: none; }
+}
+
+/* use CSS custom property for padding everywhere */
+.intro-band, .profiles, .services, .platform, .story-section, .cta-section, footer {
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+
+/* ── CONTACT FORM ── */
+.contact-section {
+  background: var(--prairie-dark);
+  padding: clamp(3.5rem, 7vw, 6rem) var(--pad);
+  border-top: 1px solid rgba(186,117,23,0.2);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+  margin-top: 2.5rem;
+}
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+.contact-intro-text {
+  font-size: 15px; color: var(--dust); line-height: 1.9;
+}
+.contact-intro-text p + p { margin-top: 1rem; }
+.contact-intro-text strong { color: var(--dry-grass); font-weight: 400; }
+.contact-detail {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-top: 2rem;
+}
+.contact-detail-label {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--root); margin-bottom: 3px;
+}
+.contact-detail-val {
+  font-size: 13px; color: var(--dust);
+}
+
+/* Form */
+.contact-form {
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.form-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+@media (max-width: 540px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+.form-group { display: flex; flex-direction: column; gap: .4rem; }
+.form-group label {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255,255,255,0.04);
+  border: 0.5px solid rgba(186,117,23,0.25);
+  border-radius: 2px;
+  padding: .75rem 1rem;
+  color: var(--dry-grass);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  outline: none;
+  transition: border-color .2s, background .2s;
+  width: 100%;
+  -webkit-appearance: none;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(136,135,128,0.5);
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: rgba(186,117,23,0.6);
+  background: rgba(255,255,255,0.06);
+}
+.form-group select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ba7517' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+.form-group select option {
+  background: var(--soil); color: var(--dry-grass);
+}
+.form-group textarea {
+  resize: vertical; min-height: 130px; line-height: 1.6;
+}
+.form-submit {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.form-note {
+  font-size: 11px; color: var(--root);
+  line-height: 1.5; max-width: 220px;
+}
+.btn-submit {
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--prairie-dark); background: var(--gold);
+  padding: .9rem 2.2rem; border-radius: 2px;
+  font-weight: 500; border: none; cursor: pointer;
+  font-family: var(--sans);
+  transition: background .2s, transform .15s;
+  white-space: nowrap;
+}
+.btn-submit:hover { background: var(--sun); transform: translateY(-1px); }
+.btn-submit:disabled {
+  opacity: .5; cursor: not-allowed; transform: none;
+}
+
+/* Success / error states */
+.form-status {
+  display: none;
+  padding: 1rem 1.25rem;
+  border-radius: 2px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.form-status.success {
+  display: block;
+  background: rgba(59,109,17,0.15);
+  border: 0.5px solid rgba(59,109,17,0.3);
+  color: #97c459;
+}
+.form-status.error {
+  display: block;
+  background: rgba(186,117,23,0.1);
+  border: 0.5px solid rgba(186,117,23,0.3);
+  color: var(--gold);
+}
+/* Honeypot */
+.form-hp { display: none; }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-mark">
+    <div class="nav-stalks">
+      <div class="stalk"></div>
+      <div class="stalk"></div>
+      <div class="stalk"></div>
+    </div>
+    <div class="nav-wordmark">
+      Bluestem
+      <span>Creative Studio</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#story">Our story</a></li>
+    <li><a href="#contact" class="nav-cta">Get started</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#who" class="mobile-link">Who we serve</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#platform" class="mobile-link">Platform</a>
+  <a href="#story" class="mobile-link">Our story</a>
+  <a href="#contact" class="mobile-link m-cta">Get started</a>
+</div>
+
+
+<!-- Hero -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg"></div>
+
+  <div class="prairie-scene" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <style>
+          .g-stalk { animation: gSway 5s ease-in-out infinite; transform-origin: bottom center; }
+          @keyframes gSway {
+            0%,100%{ transform: rotate(0deg); }
+            40%{ transform: rotate(2.5deg); }
+            70%{ transform: rotate(-1.5deg); }
+          }
+        </style>
+      </defs>
+      <g id="grass" fill="none">
+        <!-- back layer — darker, shorter -->
+        <g opacity=".35">
+          <line x1="40" y1="260" x2="44" y2="180" stroke="#633806" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:0s"/>
+          <ellipse cx="44" cy="174" rx="3" ry="8" fill="#633806" class="g-stalk" style="animation-delay:0s"/>
+          <line x1="120" y1="260" x2="116" y2="160" stroke="#854f0b" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.4s"/>
+          <ellipse cx="116" cy="154" rx="3" ry="8" fill="#854f0b" class="g-stalk" style="animation-delay:.4s"/>
+          <line x1="200" y1="260" x2="203" y2="170" stroke="#633806" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.8s"/>
+          <ellipse cx="203" cy="164" rx="3" ry="8" fill="#633806" class="g-stalk" style="animation-delay:.8s"/>
+          <line x1="320" y1="260" x2="316" y2="155" stroke="#854f0b" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.2s"/>
+          <ellipse cx="316" cy="149" rx="3" ry="9" fill="#854f0b" class="g-stalk" style="animation-delay:.2s"/>
+          <line x1="450" y1="260" x2="454" y2="165" stroke="#633806" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.6s"/>
+          <ellipse cx="454" cy="159" rx="3" ry="8" fill="#633806" class="g-stalk" style="animation-delay:.6s"/>
+          <line x1="580" y1="260" x2="576" y2="150" stroke="#854f0b" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:1s"/>
+          <ellipse cx="576" cy="144" rx="3" ry="9" fill="#854f0b" class="g-stalk" style="animation-delay:1s"/>
+          <line x1="720" y1="260" x2="724" y2="158" stroke="#633806" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.3s"/>
+          <ellipse cx="724" cy="152" rx="3" ry="8" fill="#633806" class="g-stalk" style="animation-delay:.3s"/>
+          <line x1="860" y1="260" x2="856" y2="162" stroke="#854f0b" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.7s"/>
+          <ellipse cx="856" cy="156" rx="3" ry="8" fill="#854f0b" class="g-stalk" style="animation-delay:.7s"/>
+          <line x1="1000" y1="260" x2="1004" y2="153" stroke="#633806" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.1s"/>
+          <ellipse cx="1004" cy="147" rx="3" ry="9" fill="#633806" class="g-stalk" style="animation-delay:.1s"/>
+          <line x1="1140" y1="260" x2="1136" y2="168" stroke="#854f0b" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.5s"/>
+          <ellipse cx="1136" cy="162" rx="3" ry="8" fill="#854f0b" class="g-stalk" style="animation-delay:.5s"/>
+          <line x1="1280" y1="260" x2="1284" y2="157" stroke="#633806" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.9s"/>
+          <ellipse cx="1284" cy="151" rx="3" ry="9" fill="#633806" class="g-stalk" style="animation-delay:.9s"/>
+          <line x1="1400" y1="260" x2="1396" y2="172" stroke="#854f0b" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.2s"/>
+          <ellipse cx="1396" cy="166" rx="3" ry="8" fill="#854f0b" class="g-stalk" style="animation-delay:.2s"/>
+        </g>
+        <!-- front layer — brighter, taller -->
+        <g opacity=".8">
+          <line x1="20" y1="260" x2="24" y2="140" stroke="#ba7517" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.15s"/>
+          <ellipse cx="24" cy="132" rx="4.5" ry="12" fill="#ba7517" class="g-stalk" style="animation-delay:.15s"/>
+          <line x1="24" y1="195" x2="12" y2="170" stroke="#ba7517" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.15s"/>
+          <ellipse cx="9" cy="165" rx="3" ry="8" fill="#ef9f27" transform="rotate(-18 9 165)" class="g-stalk" style="animation-delay:.15s"/>
+
+          <line x1="80" y1="260" x2="76" y2="120" stroke="#ef9f27" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.55s"/>
+          <ellipse cx="76" cy="112" rx="4.5" ry="12" fill="#ef9f27" class="g-stalk" style="animation-delay:.55s"/>
+          <line x1="76" y1="178" x2="88" y2="152" stroke="#ef9f27" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.55s"/>
+          <ellipse cx="91" cy="147" rx="3" ry="8" fill="#ba7517" transform="rotate(18 91 147)" class="g-stalk" style="animation-delay:.55s"/>
+
+          <line x1="180" y1="260" x2="184" y2="108" stroke="#ba7517" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.35s"/>
+          <ellipse cx="184" cy="100" rx="4.5" ry="13" fill="#ba7517" class="g-stalk" style="animation-delay:.35s"/>
+
+          <line x1="280" y1="260" x2="276" y2="115" stroke="#ef9f27" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.75s"/>
+          <ellipse cx="276" cy="107" rx="4.5" ry="12" fill="#ef9f27" class="g-stalk" style="animation-delay:.75s"/>
+
+          <line x1="400" y1="260" x2="404" y2="98" stroke="#ba7517" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.25s"/>
+          <ellipse cx="404" cy="90" rx="4.5" ry="13" fill="#ba7517" class="g-stalk" style="animation-delay:.25s"/>
+          <line x1="404" y1="158" x2="416" y2="132" stroke="#ba7517" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.25s"/>
+          <ellipse cx="419" cy="127" rx="3" ry="8" fill="#ef9f27" transform="rotate(15 419 127)" class="g-stalk" style="animation-delay:.25s"/>
+
+          <line x1="540" y1="260" x2="536" y2="105" stroke="#ef9f27" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.65s"/>
+          <ellipse cx="536" cy="97" rx="4.5" ry="12" fill="#ef9f27" class="g-stalk" style="animation-delay:.65s"/>
+
+          <line x1="660" y1="260" x2="664" y2="118" stroke="#ba7517" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.45s"/>
+          <ellipse cx="664" cy="110" rx="4.5" ry="13" fill="#ba7517" class="g-stalk" style="animation-delay:.45s"/>
+
+          <line x1="800" y1="260" x2="796" y2="100" stroke="#ef9f27" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.85s"/>
+          <ellipse cx="796" cy="92" rx="4.5" ry="13" fill="#ef9f27" class="g-stalk" style="animation-delay:.85s"/>
+          <line x1="796" y1="162" x2="784" y2="140" stroke="#ef9f27" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.85s"/>
+          <ellipse cx="781" cy="135" rx="3" ry="8" fill="#ba7517" transform="rotate(-16 781 135)" class="g-stalk" style="animation-delay:.85s"/>
+
+          <line x1="940" y1="260" x2="944" y2="112" stroke="#ba7517" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.05s"/>
+          <ellipse cx="944" cy="104" rx="4.5" ry="12" fill="#ba7517" class="g-stalk" style="animation-delay:.05s"/>
+
+          <line x1="1080" y1="260" x2="1076" y2="96" stroke="#ef9f27" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.45s"/>
+          <ellipse cx="1076" cy="88" rx="4.5" ry="13" fill="#ef9f27" class="g-stalk" style="animation-delay:.45s"/>
+
+          <line x1="1200" y1="260" x2="1204" y2="110" stroke="#ba7517" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.95s"/>
+          <ellipse cx="1204" cy="102" rx="4.5" ry="12" fill="#ba7517" class="g-stalk" style="animation-delay:.95s"/>
+          <line x1="1204" y1="170" x2="1216" y2="148" stroke="#ba7517" stroke-width="1.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.95s"/>
+          <ellipse cx="1219" cy="143" rx="3" ry="8" fill="#ef9f27" transform="rotate(18 1219 143)" class="g-stalk" style="animation-delay:.95s"/>
+
+          <line x1="1340" y1="260" x2="1336" y2="103" stroke="#ef9f27" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.3s"/>
+          <ellipse cx="1336" cy="95" rx="4.5" ry="13" fill="#ef9f27" class="g-stalk" style="animation-delay:.3s"/>
+
+          <line x1="1420" y1="260" x2="1424" y2="120" stroke="#ba7517" stroke-width="2.5" stroke-linecap="round" class="g-stalk" style="animation-delay:.7s"/>
+          <ellipse cx="1424" cy="112" rx="4.5" ry="12" fill="#ba7517" class="g-stalk" style="animation-delay:.7s"/>
+        </g>
+        <!-- ground line -->
+        <line x1="0" y1="260" x2="1440" y2="260" stroke="#412402" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Frisco, Texas · Est. 2025</p>
+    <h1 class="hero-headline">
+      Built for the<br>
+      people <em>building</em><br>
+      North Texas.
+    </h1>
+    <p class="hero-sub">Bluestem Creative Studio gives North Texas makers a digital presence, physical brand, and ongoing story that matches the work they put into everything else.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start with us</a>
+      <a href="#story" class="btn-ghost">Read our story</a>
+    </div>
+  </div>
+</section>
+
+<!-- Intro -->
+<section class="intro-band reveal" aria-label="Introduction">
+  <div>
+    <p class="intro-label">Why Bluestem</p>
+    <p class="intro-body">"The vendors, the artisans, the market makers — they were here before the cranes arrived. And they deserve a presence that matches their work."</p>
+  </div>
+  <div class="intro-right">
+    <p>Frisco is one of the fastest-growing cities in America. Corporate campuses, a PGA headquarters, a Universal Studios park rising from the prairie. But underneath all of it, there is a community of makers — people running booths at Frisco Mercantile, driving to First Monday Canton before sunrise, selling handmade goods at Frisco Fresh Market every Saturday — who have almost no digital presence at all.</p>
+    <p>Bluestem exists for them. <strong>We build the websites, the print assets, the brand identities, and the ongoing story</strong> that help these makers survive, grow, and get found by the people who are looking for exactly what they make.</p>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">vendors in the market</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0%</div>
+        <div class="stat-label">have a real web presence</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$29</div>
+        <div class="stat-label">to start changing that</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Profiles -->
+<section class="profiles reveal" id="who" aria-label="Who we serve">
+  <div class="section-header">
+    <h2 class="section-title">The people<br>we <em>serve.</em></h2>
+    <p class="section-note">Five vendor archetypes · needs-first</p>
+  </div>
+  <div class="profiles-grid">
+    <div class="profile-card">
+      <div class="profile-icon">
+        <svg viewBox="0 0 16 16"><path d="M8 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3z"/></svg>
+      </div>
+      <p class="profile-name">The passionate maker</p>
+      <p class="profile-quote">"I pour everything into what I make. I just don't know how to get people to find me outside this store."</p>
+      <p class="profile-desc">Artisan at Frisco Mercantile. Jewelry, candles, ceramics. Everything in their hands, nothing on the internet.</p>
+    </div>
+    <div class="profile-card">
+      <div class="profile-icon">
+        <svg viewBox="0 0 16 16"><path d="M8 1l1.5 4.5H14l-3.75 2.75 1.5 4.5L8 10 4.25 12.75l1.5-4.5L2 5.5h4.5L8 1z"/></svg>
+      </div>
+      <p class="profile-name">The dream chaser</p>
+      <p class="profile-quote">"I left my job to do this. I need this to work. I just need people to know I exist."</p>
+      <p class="profile-desc">First-time small business owner. Took a real risk. Months from failing. Needs to look legitimate fast.</p>
+    </div>
+    <div class="profile-card">
+      <div class="profile-icon">
+        <svg viewBox="0 0 16 16"><path d="M2 11V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v8M1 14h14M6 7h4M8 5v4"/></svg>
+      </div>
+      <p class="profile-name">The vintage curator</p>
+      <p class="profile-quote">"I find things nobody else finds. But I never have time to build a following."</p>
+      <p class="profile-desc">Antiques, repurposed furniture, rotating inventory. At Canton every month. Needs to sell between markets.</p>
+    </div>
+    <div class="profile-card">
+      <div class="profile-icon">
+        <svg viewBox="0 0 16 16"><path d="M1 4h14M1 8h14M1 12h14"/></svg>
+      </div>
+      <p class="profile-name">The side hustler</p>
+      <p class="profile-quote">"I do this on weekends. I love it, but I need something that basically runs itself."</p>
+      <p class="profile-desc">Booth as income supplement. Still has a day job. Zero time for tech. Needs zero-maintenance presence.</p>
+    </div>
+    <div class="profile-card">
+      <div class="profile-icon">
+        <svg viewBox="0 0 16 16"><path d="M2 12L8 2l6 10H2zM8 9v-3M8 10.5v1"/></svg>
+      </div>
+      <p class="profile-name">The scaling seller</p>
+      <p class="profile-quote">"I'm hitting a ceiling. I need to turn this into a real business."</p>
+      <p class="profile-desc">Already has traction. Multiple markets. Wholesale inquiries coming in. Ready for a real brand.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services reveal" id="services" aria-label="Service tiers">
+  <p class="intro-label">What we offer</p>
+  <div class="section-header" style="margin-bottom:0">
+    <h2 class="section-title">Four tiers.<br><em>One relationship.</em></h2>
+    <p class="section-note">Ongoing monthly retainer · scales with you</p>
+  </div>
+  <div class="tiers">
+    <div class="tier">
+      <p class="tier-name">Spark</p>
+      <p class="tier-price">$29 <span>/ month</span></p>
+      <p class="tier-setup">+ $99 one-time setup</p>
+      <ul class="tier-features">
+        <li class="highlight">Mobile bio link page</li>
+        <li class="highlight">QR code for booth & market table</li>
+        <li class="highlight">Google Business Profile setup</li>
+        <li>Contact / order inquiry form</li>
+        <li>Links to all your social channels</li>
+        <li>Monthly content refresh</li>
+      </ul>
+    </div>
+    <div class="tier featured">
+      <p class="featured-badge">Most popular</p>
+      <p class="tier-name">Roots</p>
+      <p class="tier-price">$69 <span>/ month</span></p>
+      <p class="tier-setup">+ $199 one-time setup</p>
+      <ul class="tier-features">
+        <li class="highlight">Everything in Spark</li>
+        <li class="highlight">Your own domain (yourbrand.com)</li>
+        <li class="highlight">Homepage + about + shop/gallery</li>
+        <li class="highlight">Email list + welcome sequence</li>
+        <li>New arrivals page</li>
+        <li>Monthly 15-min check-in call</li>
+        <li>2 content updates / month</li>
+        <li>Basic analytics report</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <p class="tier-name">Grow</p>
+      <p class="tier-price">$99 <span>/ month</span></p>
+      <p class="tier-setup">+ $249 one-time setup</p>
+      <ul class="tier-features">
+        <li class="highlight">Everything in Roots</li>
+        <li class="highlight">Full online shop (up to 30 products)</li>
+        <li class="highlight">Payment setup (Stripe / Square)</li>
+        <li class="highlight">Market event page + item holds</li>
+        <li>Pre-market email blast</li>
+        <li>4 content updates / month</li>
+        <li>Monthly 30-min strategy call</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <p class="tier-name">Brand</p>
+      <p class="tier-price">$149 <span>/ month</span></p>
+      <p class="tier-setup">+ $299 one-time setup</p>
+      <ul class="tier-features">
+        <li class="highlight">Everything in Grow</li>
+        <li class="highlight">Full brand identity + logo</li>
+        <li class="highlight">Monthly newsletter written for you</li>
+        <li class="highlight">Social caption pack (8/month)</li>
+        <li>Unlimited products + collections</li>
+        <li>Wholesale inquiry page</li>
+        <li>SEO basics + Google visibility</li>
+        <li>Weekly updates, priority support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Platform -->
+<section class="platform reveal" id="platform" aria-label="The Bluestem platform">
+  <p class="intro-label">Beyond services</p>
+  <h2 class="section-title">We're building something<br><em>bigger.</em></h2>
+  <div class="platform-grid">
+    <div class="platform-layer">
+      <p class="layer-num">Layer 01</p>
+      <p class="layer-name">Services</p>
+      <p class="layer-desc">Web, print, and brand packages for vendors and market operators. Recurring monthly retainers. The revenue that funds everything else.</p>
+      <div class="layer-items">
+        <div class="layer-item">Vendor retainers · $29–$149/mo</div>
+        <div class="layer-item">Market operator management</div>
+        <div class="layer-item">Canton / event sprint kits</div>
+      </div>
+    </div>
+    <div class="platform-layer">
+      <p class="layer-num">Layer 02</p>
+      <p class="layer-name">Story</p>
+      <p class="layer-desc">Vendor portrait videos, the Scissortail podcast, and Bluestem Weekly newsletter. The audience that builds trust and reach across the region.</p>
+      <div class="layer-items">
+        <div class="layer-item">Scissortail · vendor podcast</div>
+        <div class="layer-item">Bluestem Weekly · newsletter</div>
+        <div class="layer-item">Maker portrait video series</div>
+      </div>
+    </div>
+    <div class="platform-layer">
+      <p class="layer-num">Layer 03</p>
+      <p class="layer-name">Community</p>
+      <p class="layer-desc">The North Texas maker network — templates, market schedules, referrals, shared knowledge. The thing that makes this impossible to copy.</p>
+      <div class="layer-items">
+        <div class="layer-item">Maker membership · $9–$19/mo</div>
+        <div class="layer-item">Market operator partnerships</div>
+        <div class="layer-item">Annual Bluestem maker market</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Story -->
+<section class="story-section reveal" id="story" aria-label="Our story">
+  <div>
+    <h2 class="story-pull">The prairie<br>was here<br>before <em>everything.</em></h2>
+  </div>
+  <div class="story-body">
+    <p>Bluestem grass once covered every acre of what is now Frisco, McKinney, and Denton. It grew six feet tall, turned copper and amber in fall, and was the foundation species of the Blackland Prairie — one of the richest ecosystems in North America. Less than one percent of it remains.</p>
+    <p>The vendors at Frisco Mercantile, the makers at Frisco Fresh Market, the artisans driving to First Monday Canton — they are the living continuation of something that was here before the cranes arrived. <strong>They took a risk on something real.</strong> They signed a lease when they didn't have to. They built something with their hands when it would have been easier not to.</p>
+    <p>Bluestem Creative Studio exists to give them a presence that matches that commitment. A website that tells their story. A brand identity that reflects the work. A community of other makers who understand what it costs to show up every Saturday at 6am and set up a booth.</p>
+    <p>We are based in Frisco, Texas. We know the ground. <strong>We're here to stay.</strong></p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal" id="contact" aria-label="Get started">
+  <h2 class="cta-headline">Ready to<br><em>take root?</em></h2>
+  <p class="cta-sub">Tell us about your booth, your brand, or your market. We'll build something that lasts.</p>
+  <div class="cta-actions">
+    <a href="mailto:hello@bluestemcreative.studio" class="btn-cta-primary">Say hello</a>
+    <a href="#services" class="btn-cta-ghost">See all tiers</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark">
+    <div class="footer-stalks">
+      <div class="footer-stalk"></div>
+      <div class="footer-stalk"></div>
+      <div class="footer-stalk"></div>
+    </div>
+    <span class="footer-name">Bluestem Creative Studio</span>
+  </div>
+  <p class="footer-tagline">Where makers take root.</p>
+  <p class="footer-right">Frisco, Texas · Est. 2025</p>
+</footer>
+
+<script>
+// ── Mobile nav ──
+const toggle = document.getElementById('navToggle');
+const menu   = document.getElementById('mobileMenu');
+if (toggle && menu) {
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    document.querySelector('nav').classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('.mobile-link').forEach(l => {
+    l.addEventListener('click', () => {
+      menu.classList.remove('open');
+      document.querySelector('nav').classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', false);
+    });
+  });
+}
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Contact form — AJAX submit via Formspree ──
+const form       = document.getElementById('contactForm');
+const submitBtn  = document.getElementById('submitBtn');
+const statusBox  = document.getElementById('formStatus');
+
+if (form) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Basic client-side validation
+    const name    = form.querySelector('#name').value.trim();
+    const email   = form.querySelector('#email').value.trim();
+    const message = form.querySelector('#message').value.trim();
+
+    if (!name || !email || !message) {
+      showStatus('error', 'Please fill in your name, email, and message before sending.');
+      return;
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      showStatus('error', 'Please enter a valid email address.');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    statusBox.style.display = 'none';
+    statusBox.className = 'form-status';
+
+    try {
+      const data = new FormData(form);
+      const res  = await fetch(form.action, {
+        method:  'POST',
+        body:    data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        showStatus('success', '\u2713 Message sent. We\u2019ll be in touch within one business day.');
+        form.reset();
+        submitBtn.textContent = 'Sent';
+      } else {
+        const json = await res.json().catch(() => ({}));
+        const msg  = (json.errors || []).map(e => e.message).join(', ')
+                     || 'Something went wrong. Please email us directly at hello@bluestemcreative.studio';
+        showStatus('error', msg);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send message';
+      }
+    } catch (err) {
+      showStatus('error', 'Unable to send right now. Please email us directly at hello@bluestemcreative.studio');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send message';
+    }
+  });
+}
+
+function showStatus(type, message) {
+  statusBox.className = 'form-status ' + type;
+  statusBox.textContent = message;
+  statusBox.style.display = 'block';
+  statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+
+</body>
+</html>
